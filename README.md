@@ -95,11 +95,14 @@ that shares the same file structure (`SEA_Avg_<slug>_<year>`, `SEA_binary_<slug>
 | Rice | `projects/tony-1122/assets/NIE/rice/` | Green |
 | Corn | `projects/tony-1122/assets/NIE/corn/` | Yellow |
 
-Japan, South Korea, North Korea, and Taiwan (2019–2026, rice crops only), and Thailand
-and the Philippines (2026) read from `projects/tony-1122/assets/NIE/rice_kmeans_method/rice_<slug>_<year>`,
-band `intensity`: Rice shows `intensity > 0`, and Rice Intensity shows the band itself.
-To add another country for 2026, append `'2026'` to its `years` in `COUNTRIES`
-(`src/App.jsx`).
+Japan, South Korea, North Korea, and Taiwan (2019–2026, rice crops only), and every SEA
+country for 2026, read from `projects/tony-1122/assets/NIE/rice_kmeans_method/rice_<slug>_<year>`,
+band `intensity`: Rice shows `intensity > 0`, and Rice Intensity shows the band itself
+(1 / 2 / 3 cycles → green / yellow / red).
+
+2026 is already enabled for every SEA country with analysis data. If a country's
+2026 asset has not been uploaded yet, the layer reports "not published yet" (and "All
+countries" skips it); once `rice_<slug>_2026` is uploaded it appears without a code change.
 
 Tick one or more crops in the **Crop Type** panel. Selecting several shows their
 layers simultaneously; the binary layer is coloured per crop so overlapping crops
@@ -248,16 +251,16 @@ All outputs use **EPSG:4326** (WGS 84) and the resolution selected in the export
 
 | Country | Slug | Data available |
 |---|---|---|
-| Thailand | `thailand` | 2021 |
-| Myanmar | `myanmar` | 2021 |
-| Vietnam | `vietnam` | 2021 |
-| Laos | `laos` | 2021 |
-| Cambodia | `cambodia` | 2021 |
-| Philippines | `philippines` | 2021 |
-| Malaysia | `malaysia` | 2021 |
-| Indonesia | `indonesia` | 2021 |
-| Brunei | `brunei` | 2021 |
-| Timor-Leste | `timor` | 2021 |
+| Thailand | `thailand` | 2019–2025 · 2026 pending upload |
+| Myanmar | `myanmar` | 2019–2026 |
+| Vietnam | `vietnam` | 2019–2026 |
+| Laos | `laos` | 2019–2026 |
+| Cambodia | `cambodia` | 2019–2026 |
+| Philippines | `philippines` | 2019–2026 |
+| Malaysia | `malaysia` | 2019–2025 · 2026 pending upload |
+| Indonesia | `indonesia` | 2019–2025 · 2026 pending upload |
+| Brunei | `brunei` | 2019–2025 |
+| Timor-Leste | `timor` | 2019–2025 |
 | Singapore | `singapore` | Not included |
 
 > **Note:** The years above reflect the Rice dataset. Coverage may differ per crop —

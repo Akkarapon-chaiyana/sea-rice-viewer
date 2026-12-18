@@ -82,15 +82,18 @@ const YIELD_LAYER_TYPES = [
 // Rice (k-means method): one asset per country/year, read from its `intensity` band
 // (0 = non-rice, else crop cycles); rice = intensity > 0. Used for East Asia in
 // every year, and for any other country in 2026.
-// To add a country for 2026, append '2026' to its `years` in COUNTRIES.
+// Every SEA country with analysis data lists 2026; a country whose 2026 asset has not
+// been uploaded yet shows "not published yet" and appears automatically once it is.
 const RICE_KMEANS_YEAR = '2026';
 const RICE_KMEANS_PREFIX = 'projects/tony-1122/assets/NIE/rice_kmeans_method/';
 const RICE_KMEANS_BAND = 'intensity';
 // Starts at 1 (0 is masked), so zoomed-out pixels below 1 stay green rather than white.
-const RICE_KMEANS_INTENSITY_VIS = { ranges: [{ min: 1, max: 2 }], paletteColors: ['00ff00', 'ffff00'] };
+// Vietnam and Cambodia have 3-cycle (triple-cropped) pixels, e.g. the Mekong Delta.
+const RICE_KMEANS_INTENSITY_VIS = { ranges: [{ min: 1, max: 3 }], paletteColors: ['00ff00', 'ffff00', 'ff0000'] };
 const RICE_KMEANS_INTENSITY_SWATCHES = [
   { color: '#00ff00', label: '1 cycle' },
   { color: '#ffff00', label: '2 cycles' },
+  { color: '#ff0000', label: '3 cycles' },
 ];
 
 const ALL_LAYER_TYPES = [...STANDARD_LAYER_TYPES, ...INTENSITY_LAYER_TYPES, ...OIL_PALM_LAYER_TYPES, ...YIELD_LAYER_TYPES];
@@ -110,13 +113,13 @@ const GEE_API      = 'https://earthengine.googleapis.com/v1';
 const YEARS = ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
 const COUNTRIES = [
   { label: 'Thailand',    slug: 'thailand',    iso: 'THA', gaul: 'Thailand',                         center: [100.5,  13.5], zoom: 5,  bbox: [ 97.3,  5.5, 105.7, 20.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
-  { label: 'Myanmar',     slug: 'myanmar',     iso: 'MMR', gaul: 'Myanmar',                          center: [ 96.0,  19.0], zoom: 5,  bbox: [ 92.1,  9.6, 101.2, 28.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
-  { label: 'Vietnam',     slug: 'vietnam',     iso: 'VNM', gaul: 'Viet Nam',                         center: [106.0,  16.0], zoom: 5,  bbox: [102.1,  8.3, 109.5, 23.4], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
-  { label: 'Laos',        slug: 'laos',        iso: 'LAO', gaul: "Lao People's Democratic Republic", center: [103.0,  18.0], zoom: 6,  bbox: [100.1, 13.9, 107.7, 22.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
-  { label: 'Cambodia',    slug: 'cambodia',    iso: 'KHM', gaul: 'Cambodia',                         center: [105.0,  12.5], zoom: 6,  bbox: [102.3,  9.9, 107.7, 14.7], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
+  { label: 'Myanmar',     slug: 'myanmar',     iso: 'MMR', gaul: 'Myanmar',                          center: [ 96.0,  19.0], zoom: 5,  bbox: [ 92.1,  9.6, 101.2, 28.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
+  { label: 'Vietnam',     slug: 'vietnam',     iso: 'VNM', gaul: 'Viet Nam',                         center: [106.0,  16.0], zoom: 5,  bbox: [102.1,  8.3, 109.5, 23.4], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
+  { label: 'Laos',        slug: 'laos',        iso: 'LAO', gaul: "Lao People's Democratic Republic", center: [103.0,  18.0], zoom: 6,  bbox: [100.1, 13.9, 107.7, 22.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
+  { label: 'Cambodia',    slug: 'cambodia',    iso: 'KHM', gaul: 'Cambodia',                         center: [105.0,  12.5], zoom: 6,  bbox: [102.3,  9.9, 107.7, 14.7], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
   { label: 'Philippines', slug: 'philippines', iso: 'PHL', gaul: 'Philippines',                      center: [122.0,  12.0], zoom: 5,  bbox: [116.9,  4.6, 126.6, 20.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
-  { label: 'Malaysia',    slug: 'malaysia',    iso: 'MYS', gaul: 'Malaysia',                         center: [109.0,   3.5], zoom: 5,  bbox: [ 99.6,  0.8, 119.3,  7.4], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
-  { label: 'Indonesia',   slug: 'indonesia',   iso: 'IDN', gaul: 'Indonesia',                        center: [113.0,  -1.0], zoom: 5,  bbox: [ 95.0,-11.0, 141.0,  5.9], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
+  { label: 'Malaysia',    slug: 'malaysia',    iso: 'MYS', gaul: 'Malaysia',                         center: [109.0,   3.5], zoom: 5,  bbox: [ 99.6,  0.8, 119.3,  7.4], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
+  { label: 'Indonesia',   slug: 'indonesia',   iso: 'IDN', gaul: 'Indonesia',                        center: [113.0,  -1.0], zoom: 5,  bbox: [ 95.0,-11.0, 141.0,  5.9], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
   { label: 'Brunei',      slug: 'brunei',      iso: 'BRN', gaul: 'Brunei Darussalam',                center: [114.7,   4.5], zoom: 8,  bbox: [114.1,  4.0, 115.4,  5.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
   { label: 'Timor-Leste', slug: 'timor',       iso: 'TLS', gaul: 'Timor-Leste',                      center: [125.5,  -8.8], zoom: 8,  bbox: [124.0, -9.5, 127.4, -8.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
   { label: 'Singapore',   slug: 'singapore',   iso: 'SGP', gaul: 'Singapore',                        center: [103.8,   1.35], zoom: 10, bbox: [103.6,  1.1, 104.1,  1.5], years: [] },
@@ -796,6 +799,12 @@ export default function App() {
         if (!included.length) throw new Error(`No ${crop.label} assets could be read for ${yearVal}.`);
         expression = buildMosaicExpression(included.map(countryExpr));
       } else {
+        // A 2026 asset may not be uploaded yet (e.g. Thailand, Indonesia, Malaysia)
+        if (countryObj && isRiceKmeans(cropId, countryObj, yearVal)
+            && !(await isAssetUsable(assetId(crop, lt, countryObj, yearVal), RICE_KMEANS_BAND))) {
+          throw new Error(`${crop.label} ${yearVal} for ${countryObj.label} is not published yet.`);
+        }
+        if (isStale()) return;
         // `countryObj` is null for the yield layer in All countries mode
         expression = countryExpr(countryObj);
       }
@@ -824,6 +833,8 @@ export default function App() {
           || msg.includes('project') && msg.includes('not found')) {
         setProjectError('Project ID rejected — check your project ID correctly before sign in.');
         friendly = 'Check the Project ID above.';
+      } else if (msg.includes('not published yet')) {
+        friendly = err.message;
       } else if (msg.includes('not found') || msg.includes('does not exist')) {
         friendly = `${countryObj?.label ?? 'This region'} is not included in the analysis.`;
       } else {
