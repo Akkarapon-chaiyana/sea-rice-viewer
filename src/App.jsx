@@ -120,8 +120,8 @@ const COUNTRIES = [
   { label: 'Philippines', slug: 'philippines', iso: 'PHL', gaul: 'Philippines',                      center: [122.0,  12.0], zoom: 5,  bbox: [116.9,  4.6, 126.6, 20.5], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
   { label: 'Malaysia',    slug: 'malaysia',    iso: 'MYS', gaul: 'Malaysia',                         center: [109.0,   3.5], zoom: 5,  bbox: [ 99.6,  0.8, 119.3,  7.4], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
   { label: 'Indonesia',   slug: 'indonesia',   iso: 'IDN', gaul: 'Indonesia',                        center: [113.0,  -1.0], zoom: 5,  bbox: [ 95.0,-11.0, 141.0,  5.9], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
-  { label: 'Brunei',      slug: 'brunei',      iso: 'BRN', gaul: 'Brunei Darussalam',                center: [114.7,   4.5], zoom: 8,  bbox: [114.1,  4.0, 115.4,  5.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
-  { label: 'Timor-Leste', slug: 'timor',       iso: 'TLS', gaul: 'Timor-Leste',                      center: [125.5,  -8.8], zoom: 8,  bbox: [124.0, -9.5, 127.4, -8.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'] },
+  { label: 'Brunei',      slug: 'brunei',      iso: 'BRN', gaul: 'Brunei Darussalam',                center: [114.7,   4.5], zoom: 8,  bbox: [114.1,  4.0, 115.4,  5.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
+  { label: 'Timor-Leste', slug: 'timor',       iso: 'TLS', gaul: 'Timor-Leste',                      center: [125.5,  -8.8], zoom: 8,  bbox: [124.0, -9.5, 127.4, -8.1], years: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'] },
   { label: 'Singapore',   slug: 'singapore',   iso: 'SGP', gaul: 'Singapore',                        center: [103.8,   1.35], zoom: 10, bbox: [103.6,  1.1, 104.1,  1.5], years: [] },
   // East Asia — rice and rice intensity only, all from k-means.
   // `maxCycles` caps the intensity values.
@@ -799,7 +799,7 @@ export default function App() {
         if (!included.length) throw new Error(`No ${crop.label} assets could be read for ${yearVal}.`);
         expression = buildMosaicExpression(included.map(countryExpr));
       } else {
-        // A 2026 asset may not be uploaded yet (e.g. Thailand, Indonesia, Malaysia)
+        // A 2026 asset may not be uploaded yet
         if (countryObj && isRiceKmeans(cropId, countryObj, yearVal)
             && !(await isAssetUsable(assetId(crop, lt, countryObj, yearVal), RICE_KMEANS_BAND))) {
           throw new Error(`${crop.label} ${yearVal} for ${countryObj.label} is not published yet.`);

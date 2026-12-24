@@ -251,16 +251,16 @@ All outputs use **EPSG:4326** (WGS 84) and the resolution selected in the export
 
 | Country | Slug | Data available |
 |---|---|---|
-| Thailand | `thailand` | 2019–2025 · 2026 pending upload |
+| Thailand | `thailand` | 2019–2026 |
 | Myanmar | `myanmar` | 2019–2026 |
 | Vietnam | `vietnam` | 2019–2026 |
 | Laos | `laos` | 2019–2026 |
 | Cambodia | `cambodia` | 2019–2026 |
 | Philippines | `philippines` | 2019–2026 |
-| Malaysia | `malaysia` | 2019–2025 · 2026 pending upload |
-| Indonesia | `indonesia` | 2019–2025 · 2026 pending upload |
-| Brunei | `brunei` | 2019–2025 |
-| Timor-Leste | `timor` | 2019–2025 |
+| Malaysia | `malaysia` | 2019–2026 |
+| Indonesia | `indonesia` | 2019–2026 |
+| Brunei | `brunei` | 2019–2026 |
+| Timor-Leste | `timor` | 2019–2026 |
 | Singapore | `singapore` | Not included |
 
 > **Note:** The years above reflect the Rice dataset. Coverage may differ per crop —
